@@ -1,0 +1,334 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans KR', 'Noto Sans JP', sans-serif;
+}
+
+body {
+    background: #f4f8fb;
+    color: #222;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("https://upload.wikimedia.org/wikipedia/commons/6/62/Japan_dr_grey.svg") center center no-repeat;
+    background-size: 70%;
+    opacity: .03;
+    z-index: -1;
+    pointer-events: none;
+}
+
+header {
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
+    transition: .4s;
+    background-size: cover;
+    background-position: center;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+    opacity: .95;
+}
+
+.winter-header {
+    background: linear-gradient(rgba(20,70,130,.65), rgba(20,70,130,.65)),
+                url("https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1400&q=80");
+}
+
+.summer-header {
+    background: linear-gradient(rgba(35,120,60,.55), rgba(35,120,60,.55)),
+                url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80");
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: -30px;
+    margin-bottom: 40px;
+}
+
+.tabs button {
+    border: none;
+    padding: 15px 28px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.tabs button.active {
+    color: white;
+}
+
+#winterBtn.active {
+    background: #4aa3ff;
+}
+
+#summerBtn.active {
+    background: #3da84f;
+}
+
+.section {
+    display: none;
+    animation: fade .4s;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.summary {
+    margin-top: 18px;
+    padding: 14px;
+    border-left: 5px solid;
+    border-radius: 10px;
+    background: #f3f8ff;
+}
+
+.winter-summary {
+    border-color: #4aa3ff;
+}
+
+.summer-summary {
+    border-color: #3da84f;
+    background: #f3fff4;
+}
+
+.food {
+    height: 220px;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: white;
+    opacity: 0;
+    transition: .35s;
+}
+
+.food:hover .overlay {
+    opacity: 1;
+}
+
+.food h3 {
+    position: absolute;
+    bottom: 15px;
+    left: 18px;
+    color: white;
+    text-shadow: 0 3px 8px rgba(0,0,0,.6);
+}
+
+.timeline-title {
+    font-size: 30px;
+    text-align: center;
+    margin: 70px 0 35px;
+}
+
+.timeline {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.line {
+    position: absolute;
+    height: 8px;
+    left: 0;
+    top: 23px;
+    width: 100%;
+    background: #ddd;
+    border-radius: 20px;
+}
+
+.progress {
+    position: absolute;
+    height: 8px;
+    left: 0;
+    top: 23px;
+    width: 0%;
+    background: #4aa3ff;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+.node {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    border: 5px solid #4aa3ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 5;
+    transition: .3s;
+}
+
+.node:hover {
+    transform: scale(1.08);
+}
+
+.node-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.place {
+    font-weight: bold;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.55);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    margin-bottom: 14px;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    background: #222;
+    color: white;
+}
+
+@media(max-width:768px){
+    .timeline {
+        flex-direction: column;
+        gap: 45px;
+    }
+    .line {
+        width: 8px;
+        height: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+    }
+    .progress {
+        width: 8px;
+        height: 0%;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+    }
+}
